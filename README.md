@@ -131,11 +131,20 @@ run before trusting a small gain.
 | Date | Commit | Model | Tasks | Mean score | Time | Cost |
 |---|---|---|---|---|---|---|
 
-## Open questions
+## Team decisions
 
-1. Which model access route do we use, who pays and what is the budget?
-2. Do we have a homelab server that fits the table above, or do we rent a cloud VM?
-3. Who is on the team?
+These are open and need a team discussion. Write the answer in the last column once we agree. T1 to
+T3 block the pilot, so we should settle them first.
+
+| # | Question | Options | Suggestion | Blocks | Decision |
+|---|---|---|---|---|---|
+| T1 | How do we reach the models? | Google Cloud project, provider key, own GPU server | Anthropic key with Claude Opus 5.5, since one key covers the harness and the judge | S3 | Open |
+| T2 | What is the budget and who pays? | | Set a small limit for the pilot, then use its cost to set the full budget | S3 | Open |
+| T3 | Where do we run the tasks? | Homelab server, cloud VM | 24 CPUs, at least 65 GiB of memory and 200 GB of free disk | S4 | Open |
+| T4 | Who does which tasks? | | One owner for each task in this README | All | Open |
+| T5 | Does this repository stay public? | Public, private with the PLE-submission app | Decide before we push harness improvements, since other teams can read them | I1 | Open |
+
+For T3, anyone with a homelab server can share its CPU, memory, free disk and GPU with the team.
 
 ## Rules we follow
 
