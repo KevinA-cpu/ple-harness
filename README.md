@@ -21,14 +21,15 @@ dev run.
 
 - The harness is still the unchanged sample on `gpt-oss-120b`. It has no score yet.
 - The model cannot see images. `serve.py` only returns text from its tools.
-- The model proxy has not been set up.
+- We enter as a team. Model access and the run machine have not been set up.
 
 ## Schedule
 
 The competition site gives January 5, 2027 as the end date. S1 confirms it.
 
-One machine runs one task at a time. The 29 dev tasks can take up to 174 hours, which is just over
-7 days. The pilot in B2 tells us the real time. Until then the schedule assumes the worst case.
+The 29 dev tasks can take up to 174 hours in total. The pilot in B2 tells us the real time. Until
+then the schedule assumes the worst case, so the dev run needs a machine that runs several tasks at
+once.
 
 | Phase | Target | Result |
 |---|---|---|
@@ -42,18 +43,44 @@ One machine runs one task at a time. The 29 dev tasks can take up to 174 hours, 
 
 ### Setup
 
-- [ ] **S1 Read the Kaggle rules.** Join the competition. Write down the deadline, the number of
-      submissions, the team rules and the licence terms. The official template says 3 scored
-      submissions in total, but parts of it are out of date.
+- [ ] **S1 Read the Kaggle rules.** Everyone joins the competition. Write down the deadline, the
+      number of submissions, the team size, the last day to form a team and the licence terms. The
+      official template says 3 scored submissions in total, but parts of it are out of date.
       Done when the answers are in this README.
-- [ ] **S2 Set up Google Cloud.** Install `gcloud`, log in, pick a billed project, enable the
-      models and set a budget alert.
+- [ ] **S2 Form the team.** Create the team on Kaggle and add everyone to this repository. Everyone
+      who works with the dev tasks accepts the dataset terms on Hugging Face with their own account.
+      Done when the whole team is on Kaggle and GitHub.
+- [ ] **S3 Set up model access.** Pick a route from the table below and set a spending limit.
       Done when the model proxy answers a prompt.
-- [ ] **S3 Give Docker more memory.** It has 15.6 GiB and the largest dev task needs 16.25 GiB.
-      Done when Docker reports at least 17 GiB.
-- [ ] **S4 Pass the kit check.** Set our own `name` in `submission.yaml` and run
+- [ ] **S4 Set up the run machine.** Use a homelab server or a cloud VM. See the sizes below.
+      Done when the pilot tasks can start on it.
+- [ ] **S5 Pass the kit check.** Set our own `name` in `submission.yaml` and run
       `kit check --cancel-test`.
       Done when only the `artifacts` stage is left.
+
+#### Model access
+
+The entry must use a `google-cloud/<id>` model. In the real evaluation the organisers provide the
+model and the key. For our own runs we need a proxy that serves the same model names.
+
+| Route | Needs | Good for |
+|---|---|---|
+| The kit's model proxy | A billed Google Cloud project | Comparing all the sponsored models |
+| Our own LiteLLM proxy | A key from the model's provider | Running one model without Google Cloud |
+| Our own LiteLLM proxy and a GPU server | Enough GPU memory for an open model | `gpt-oss-120b` and other open models |
+
+The judge needs Claude Opus 5.5 to match the leaderboard, whichever model the harness uses.
+
+#### Run machine
+
+Use Linux on x86-64. Each parallel task needs 6 CPUs and 16.25 GiB of memory. Plan for about 200 GB
+of free disk. The times are the worst case and leave out image builds and grading.
+
+| Parallel tasks | CPUs | Memory | 29 tasks at most |
+|---|---|---|---|
+| 1 | 6 | 17 GiB | 174 hours |
+| 2 | 12 | 33 GiB | 90 hours |
+| 4 | 24 | 65 GiB | 48 hours |
 
 ### Baseline
 
@@ -106,10 +133,9 @@ run before trusting a small gain.
 
 ## Open questions
 
-1. Which Google Cloud project pays for the model calls, and what is the budget?
-2. Can this machine run without sleep for up to 7 days? If not, we need a cloud machine.
-   This Mac also emulates `linux/amd64`, which can lower the score of timed checks.
-3. Do we enter alone or as a team?
+1. Which model access route do we use, who pays and what is the budget?
+2. Do we have a homelab server that fits the table above, or do we rent a cloud VM?
+3. Who is on the team?
 
 ## Rules we follow
 
